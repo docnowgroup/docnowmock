@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -125,7 +126,10 @@ const Auth = () => {
       <header className="border-b bg-card">
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
-            <h1 className="text-2xl font-bold text-primary">{isPatient ? t("header.brand") : t("header.doctors")}</h1>
+            <div className="flex flex-wrap items-center gap-x-2">
+              <DocNowLogo />
+              {!isPatient && <span className="text-sm font-medium">{t("header.doctorPortal")}</span>}
+            </div>
             <LanguageSwitcher />
           </div>
         </div>
@@ -135,11 +139,11 @@ const Auth = () => {
         <div className="max-w-md mx-auto">
           <div className="text-center mb-8">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-              {isPatient ? <User className="w-8 h-8 text-primary" /> : <Shield className="w-8 h-8 text-primary" />}
+              {isPatient ? <User className="w-8 h-8 text-primary-ink" /> : <Shield className="w-8 h-8 text-primary-ink" />}
             </div>
-            <h2 className="text-3xl font-bold mb-2">
+            <h1 className="mb-2 text-4xl">
               {wantsCode ? t("bookingEmail.title") : signingUp ? t("auth.create") : isPatient ? t("auth.patientTitle") : t("auth.title")}
-            </h2>
+            </h1>
             <p className="text-muted-foreground">{wantsCode ? t("bookingEmail.hint") : isPatient ? t("auth.patientSubtitle") : t("auth.subtitle")}</p>
           </div>
 

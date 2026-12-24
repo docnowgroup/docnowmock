@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { useEffect, useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
@@ -18,7 +19,6 @@ import {
   CheckCircle2,
   Clock,
   FileText,
-  HeartPulse,
   LogOut,
   Plus,
   Stethoscope,
@@ -140,7 +140,7 @@ const LiveMyVisits = () => {
     switch (status) {
       case "in_progress":
         return (
-          <Badge className="bg-primary/15 text-primary border-primary/30 flex items-center gap-1.5 font-medium text-xs">
+          <Badge className="bg-primary/15 text-primary-ink border-primary/30 flex items-center gap-1.5 font-medium text-xs">
             <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
             In progress
           </Badge>
@@ -186,10 +186,9 @@ const LiveMyVisits = () => {
       {/* Top Header */}
       <header className="border-b bg-card sticky top-0 z-20">
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-y-1 px-4 py-3 sm:px-6">
-          <div className="flex items-center gap-2 cursor-pointer" onClick={() => navigate("/")}>
-            <HeartPulse className="h-6 w-6 text-primary" />
-            <span className="text-xl font-bold tracking-tight text-primary">DocNow</span>
-          </div>
+          <button type="button" className="rounded-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-ring" onClick={() => navigate("/")}>
+            <DocNowLogo />
+          </button>
 
           <div className="flex items-center gap-2 sm:gap-3">
             <BookingNotifications role="patient" />
@@ -223,7 +222,7 @@ const LiveMyVisits = () => {
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
             <div className="flex items-center gap-4">
               <Avatar className="h-12 w-12 border border-primary/20 shadow-sm">
-                <AvatarFallback className="bg-primary/10 text-primary font-bold text-sm">
+                <AvatarFallback className="bg-primary/10 text-primary-ink font-bold text-sm">
                   {(patientName || "P").slice(0, 2).toUpperCase()}
                 </AvatarFallback>
               </Avatar>
@@ -279,7 +278,7 @@ const LiveMyVisits = () => {
           <div>
             {loading ? (
               <div className="p-12 text-center text-muted-foreground text-sm flex items-center justify-center gap-2">
-                <Stethoscope className="h-5 w-5 animate-pulse text-primary" />
+                <Stethoscope className="h-5 w-5 animate-pulse text-primary-ink" />
                 {t("dashboard.loading")}
               </div>
             ) : failed ? (
@@ -306,7 +305,7 @@ const LiveMyVisits = () => {
                     {/* Card Header */}
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b pb-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                        <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary-ink">
                           <Stethoscope className="h-4 w-4" />
                         </div>
                         <div>
@@ -332,7 +331,7 @@ const LiveMyVisits = () => {
                     {isActiveVisit(v) && (
                       <div className="flex flex-col gap-3 rounded-xl border border-primary/20 bg-primary/5 p-3 sm:flex-row sm:items-center sm:justify-between">
                         <div>
-                          <p className="font-medium text-xs text-primary">Consultation in progress or waiting</p>
+                          <p className="font-medium text-xs text-primary-ink">Consultation in progress or waiting</p>
                           <p className="text-[11px] text-muted-foreground">Join room to meet your doctor.</p>
                         </div>
                         <div className="flex flex-wrap gap-2">
@@ -393,7 +392,7 @@ const LiveMyVisits = () => {
                         }}
                         className="gap-1.5 text-xs font-medium"
                       >
-                        <BookOpen className="h-3.5 w-3.5 text-primary" />
+                        <BookOpen className="h-3.5 w-3.5 text-primary-ink" />
                         View in medical journal
                       </Button>
                     </div>
@@ -409,7 +408,7 @@ const LiveMyVisits = () => {
           <Card className="p-6 bg-card space-y-6">
             <div className="border-b pb-4">
               <h2 className="text-xl font-bold flex items-center gap-2">
-                <BookOpen className="h-5 w-5 text-primary" />
+                <BookOpen className="h-5 w-5 text-primary-ink" />
                 {t("visits.tabJournal", "My Medical Journal")}
               </h2>
               <p className="text-xs text-muted-foreground mt-1">

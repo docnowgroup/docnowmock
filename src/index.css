@@ -2,127 +2,91 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
-
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 215 25% 27%;
+    /* DocNow brand guide. Use the darker slate for secondary copy on light surfaces. */
+    --brand-teal: 172.692 65.000% 52.941%;
+    --brand-navy: 198.387 93.939% 12.941%;
+    --brand-slate: 201.333 20.548% 57.059%;
+    --brand-grey: 0.000 0.000% 89.804%;
+    --brand-slate-ink: 200.816 27.072% 35.490%;
 
+    --background: var(--brand-grey);
+    --foreground: var(--brand-navy);
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 27%;
+    --card-foreground: var(--foreground);
+    --popover: var(--card);
+    --popover-foreground: var(--foreground);
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 27%;
+    --primary: var(--brand-teal);
+    --primary-foreground: var(--brand-navy);
+    --primary-ink: var(--brand-navy);
+    --secondary: var(--brand-grey);
+    --secondary-foreground: var(--foreground);
+    --muted: var(--brand-grey);
+    --muted-foreground: var(--brand-slate-ink);
+    --accent: 173 45% 88%;
+    --accent-foreground: var(--brand-navy);
 
-    /* Medical teal/cyan color scheme similar to KRY */
-    --primary: 182 83% 35%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 184 85% 32%;
-
-    --secondary: 210 16% 93%;
-    --secondary-foreground: 215 25% 27%;
-
-    --muted: 210 16% 96%;
-    --muted-foreground: 215 13% 54%;
-
-    --accent: 184 85% 95%;
-    --accent-foreground: 184 85% 29%;
-
-    --destructive: 0 84% 60%;
+    --destructive: 0 66% 43%;
     --destructive-foreground: 0 0% 100%;
-
-    --border: 214 20% 90%;
-    --input: 214 20% 90%;
-    --ring: 184 85% 39%;
-
+    --border: var(--brand-slate);
+    --input: var(--brand-slate-ink);
+    --ring: var(--brand-navy);
     --radius: 0.75rem;
 
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 215 25% 27%;
-    --sidebar-primary: 184 85% 39%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 210 16% 93%;
-    --sidebar-accent-foreground: 215 25% 27%;
-    --sidebar-border: 214 20% 90%;
-    --sidebar-ring: 184 85% 39%;
+    --sidebar-background: var(--card);
+    --sidebar-foreground: var(--foreground);
+    --sidebar-primary: var(--primary);
+    --sidebar-primary-foreground: var(--primary-foreground);
+    --sidebar-accent: var(--accent);
+    --sidebar-accent-foreground: var(--accent-foreground);
+    --sidebar-border: var(--border);
+    --sidebar-ring: var(--ring);
 
-    /* Medical trust colors */
     --success: 142 71% 45%;
     --success-foreground: 0 0% 100%;
     --warning: 38 92% 50%;
     --warning-foreground: 0 0% 100%;
     --info: 199 89% 48%;
     --info-foreground: 0 0% 100%;
-    --lounge: 180 20% 97%;
-    --call-background: 222 47% 11%;
-    --call-foreground: 0 0% 100%;
-    --call-border: 217 33% 17%;
-    --call-accent: 182 83% 35%;
-    /* Daily's external iframe accepts hex tokens only. */
-    --daily-accent: #0FA0A5;
-    --daily-foreground: #FFFFFF;
-    --daily-background: #0F172A;
-    --daily-border: #1E293B;
-    --preview-background: 210 18% 93%;
-    --room: 168 78% 15%;
-    --room-card: 165 65% 11%;
-    --room-button: 168 76% 20%;
-    --room-button-hover: 167 77% 24%;
-    --room-drawer: 167 75% 11%;
-    --room-leave: 8 55% 53%;
-    --room-leave-hover: 8 53% 47%;
-    --room-bubble: 160 84% 39%;
-    --room-ink: 166 91% 9%;
+    --lounge: var(--brand-grey);
+    --call-background: var(--brand-navy);
+    --call-foreground: var(--brand-grey);
+    --call-border: var(--brand-slate);
+
+    /* Daily's iframe accepts hex colors. Keep these aligned with the brand palette. */
+    --daily-accent: #39D5C2;
+    --daily-accent-text: #022D40;
+    --daily-foreground: #E5E5E5;
+    --daily-background: #022D40;
+    --daily-border: #7B98A8;
+    --preview-background: var(--brand-grey);
+    --room: var(--brand-navy);
+    --room-card: 198 88% 10%;
+    --room-button: 198 66% 24%;
+    --room-button-hover: 198 66% 29%;
+    --room-drawer: var(--room-card);
+    --room-leave: 0 66% 43%;
+    --room-leave-hover: 0 66% 38%;
+    --room-bubble: var(--brand-teal);
+    --room-ink: var(--brand-navy);
   }
 
   .dark {
-    --background: 215 28% 17%;
-    --foreground: 210 20% 98%;
-
-    --card: 215 25% 20%;
-    --card-foreground: 210 20% 98%;
-
-    --popover: 215 25% 20%;
-    --popover-foreground: 210 20% 98%;
-
-    --primary: 184 85% 45%;
-    --primary-foreground: 0 0% 100%;
-    --primary-hover: 184 85% 38%;
-
-    --secondary: 215 20% 25%;
-    --secondary-foreground: 210 20% 98%;
-
-    --muted: 215 20% 25%;
-    --muted-foreground: 215 15% 70%;
-
-    --accent: 184 85% 25%;
-    --accent-foreground: 210 20% 98%;
-
-    --destructive: 0 62% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 215 20% 30%;
-    --input: 215 20% 30%;
-    --ring: 184 85% 45%;
-
-    --sidebar-background: 215 28% 17%;
-    --sidebar-foreground: 210 20% 98%;
-    --sidebar-primary: 184 85% 45%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 215 20% 25%;
-    --sidebar-accent-foreground: 210 20% 98%;
-    --sidebar-border: 215 20% 30%;
-    --sidebar-ring: 184 85% 45%;
-
-    --success: 142 71% 45%;
-    --success-foreground: 0 0% 100%;
-    --warning: 38 92% 50%;
-    --warning-foreground: 0 0% 100%;
-    --info: 199 89% 48%;
-    --info-foreground: 0 0% 100%;
+    --background: var(--brand-navy);
+    --foreground: var(--brand-grey);
+    --card: 198 66% 20%;
+    --popover: var(--card);
+    --primary-ink: var(--brand-teal);
+    --secondary: var(--card);
+    --muted: var(--card);
+    --muted-foreground: var(--brand-grey);
+    --accent: var(--card);
+    --accent-foreground: var(--foreground);
+    --destructive: 0 70% 44%;
+    --input: var(--brand-slate);
+    --ring: var(--brand-teal);
   }
 }
 
@@ -131,8 +95,20 @@ All colors MUST be HSL.
     @apply border-border;
   }
 
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading font-bold;
+  }
+
+  h1 {
+    @apply text-4xl;
+  }
+
+  h2 {
+    @apply text-2xl;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background font-sans text-base text-foreground;
   }
 }
 

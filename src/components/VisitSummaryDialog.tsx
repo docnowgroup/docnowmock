@@ -241,7 +241,7 @@ const VisitSummaryDialog = ({ consultationId, initialNotes, initialSummary, onSa
     <Dialog open={open} onOpenChange={value => { setLoadState("loading"); setOpen(value); }}>
       <DialogTrigger asChild>
         <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-          <FileText className="h-3.5 w-3.5 text-primary" />
+          <FileText className="h-3.5 w-3.5 text-primary-ink" />
           {t(initialSummary ? "dashboard.viewSummary" : "dashboard.editSummary")}
         </Button>
       </DialogTrigger>

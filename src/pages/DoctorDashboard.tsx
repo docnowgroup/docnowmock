@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { useState, useEffect, useRef, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -231,7 +232,7 @@ const LiveDoctorDashboard = () => {
     switch (status) {
       case "in_progress":
         return (
-          <Badge className="bg-primary/15 text-primary border-primary/30 flex items-center gap-1.5 font-medium">
+          <Badge className="bg-primary/15 text-primary-ink border-primary/30 flex items-center gap-1.5 font-medium">
             <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" />
             {t(`status.${status}`)}
           </Badge>
@@ -308,7 +309,7 @@ const LiveDoctorDashboard = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-background flex flex-col items-center justify-center gap-3">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary animate-pulse">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-primary/10 text-primary-ink animate-pulse">
           <Stethoscope className="h-6 w-6" />
         </div>
         <p className="text-sm font-medium text-muted-foreground">{t("dashboard.loading")}</p>
@@ -322,12 +323,12 @@ const LiveDoctorDashboard = () => {
       <header className="border-b bg-card sticky top-0 z-20">
         <div className="mx-auto flex min-h-16 max-w-5xl flex-wrap items-center justify-between gap-x-3 gap-y-1 px-4 py-2 sm:px-6 sm:py-3">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary-ink">
               <Stethoscope className="h-5 w-5" />
             </div>
             <div>
-              <span className="text-xl font-bold tracking-tight text-primary">DocNow</span>
-              <Badge variant="outline" className="ms-2 border-primary/20 text-xs text-primary font-medium">
+              <DocNowLogo />
+              <Badge variant="outline" className="ms-2 border-primary/20 text-xs text-primary-ink font-medium">
                 {t("header.doctorPortal")}
               </Badge>
             </div>
@@ -447,7 +448,7 @@ const LiveDoctorDashboard = () => {
               <div
                 className={cn(
                   "flex h-8 w-8 items-center justify-center rounded-lg",
-                  activeConsultations.length > 0 ? "bg-primary/20 text-primary" : "bg-muted text-muted-foreground",
+                  activeConsultations.length > 0 ? "bg-primary/20 text-primary-ink" : "bg-muted text-muted-foreground",
                 )}
               >
                 <Video className="h-4 w-4" />
@@ -485,7 +486,7 @@ const LiveDoctorDashboard = () => {
               <span className="text-xs font-medium text-muted-foreground">
                 {t("dashboard.totalVisits", "Total Consultations")}
               </span>
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary-ink">
                 <Activity className="h-4 w-4" />
               </div>
             </div>
@@ -563,7 +564,7 @@ const LiveDoctorDashboard = () => {
 
                         {consultation.reason_category && (
                           <div className="p-3 bg-card rounded-xl border text-xs space-y-1">
-                            <div className="font-semibold text-primary">
+                            <div className="font-semibold text-primary-ink">
                               {t("dashboard.reason")}: {t(`medicalReason.categories.${consultation.reason_category}`)}
                             </div>
                             {consultation.reason_description && (
@@ -610,7 +611,7 @@ const LiveDoctorDashboard = () => {
             <div className="mb-4 space-y-3">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <h2 className="text-lg font-semibold flex items-center gap-2">
-                  <CheckCircle2 className="h-5 w-5 text-primary" />
+                  <CheckCircle2 className="h-5 w-5 text-primary-ink" />
                   {t("dashboard.myConsultationsTitle")} ({myConsultations.length})
                 </h2>
 
@@ -691,7 +692,7 @@ const LiveDoctorDashboard = () => {
                       <div className="min-w-0 flex-1 space-y-3 break-words">
                         <div className="flex items-center gap-3">
                           <Avatar className="h-10 w-10 border border-primary/20">
-                            <AvatarFallback className="bg-primary/10 text-primary font-semibold text-xs">
+                            <AvatarFallback className="bg-primary/10 text-primary-ink font-semibold text-xs">
                               {(consultation.profiles?.full_name || "P").slice(0, 2).toUpperCase()}
                             </AvatarFallback>
                           </Avatar>
@@ -711,7 +712,7 @@ const LiveDoctorDashboard = () => {
 
                         {consultation.reason_category && (
                           <div className="p-3 bg-muted/40 rounded-xl border border-border/50 text-xs space-y-1">
-                            <div className="font-semibold text-primary">
+                            <div className="font-semibold text-primary-ink">
                               {t("dashboard.reason")}: {t(`medicalReason.categories.${consultation.reason_category}`)}
                             </div>
                             {consultation.reason_description && (
@@ -761,7 +762,7 @@ const LiveDoctorDashboard = () => {
                           className="w-full gap-1.5 text-xs"
                           onClick={() => setJournalId(consultation.id)}
                         >
-                          <BookOpen className="h-3.5 w-3.5 text-primary" />
+                          <BookOpen className="h-3.5 w-3.5 text-primary-ink" />
                           {t("dashboard.patientJournalButton")}
                         </Button>
                         <VisitSummaryDialog

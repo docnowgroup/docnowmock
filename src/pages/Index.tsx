@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { Video, Shield, Clock, CheckCircle, LogOut, User } from "lucide-react";
@@ -33,7 +34,7 @@ const Index = () => {
       <header className="border-b bg-card sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-2xl font-bold tracking-tight text-primary">{t("header.brand")}</span>
+            <DocNowLogo />
             <div className="flex flex-wrap items-center gap-2">
               <LanguageSwitcher />
               {user ? (
@@ -44,7 +45,7 @@ const Index = () => {
                     onClick={() => navigate(accountDestination(access || "patient"))}
                     className="font-medium gap-1.5 shadow-sm"
                   >
-                    <User className="h-4 w-4 text-primary" />
+                    <User className="h-4 w-4 text-primary-ink" />
                     {getPortalLabel()}
                   </Button>
                   <Button
@@ -69,20 +70,20 @@ const Index = () => {
 
       <main>
         {/* Hero Section */}
-        <section className="relative overflow-hidden bg-muted/20 py-16 md:py-24">
-          <div className="container relative mx-auto px-4">
-            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-6xl mx-auto">
+        <section className="relative overflow-hidden bg-card py-16 md:py-24">
+          <div className="container mx-auto px-4 relative">
+            <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
               {/* Copy */}
               <div className="text-center lg:text-start order-2 lg:order-1">
                 <BookingAvailability />
-                <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold mb-6 text-foreground tracking-tight leading-[1.1]">
+                <h1 className="mb-6 max-w-[16ch] font-bold leading-[1.1] tracking-tight max-lg:mx-auto lg:text-6xl lg:leading-[1.05]">
                   {t("hero.title")}
                 </h1>
                 <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
                   <Button
                     onClick={() => navigate("/registration")}
                     size="lg"
-                    className="text-base px-8 py-6 h-auto shadow-md hover:shadow-lg transition-all"
+                    className="px-8 shadow-sm"
                   >
                     <Video aria-hidden="true" className="w-5 h-5" />
                     {t("hero.bookButton")}
@@ -110,24 +111,24 @@ const Index = () => {
         </section>
 
         {/* Features */}
-        <section className="py-16 bg-muted/30">
+        <section className="bg-background py-16">
           <div className="container mx-auto px-4">
-            <div className="max-w-5xl mx-auto">
-              <div className="grid md:grid-cols-3 gap-8">
-                <div className="bg-card p-8 rounded-xl border hover:shadow-md transition-shadow">
-                  <Video className="w-12 h-12 text-primary mb-4" />
+            <div className="mx-auto max-w-[932px]">
+              <div className="grid gap-4 md:grid-cols-3">
+                <div className="rounded-lg border bg-card p-6">
+                  <Video aria-hidden="true" className="mb-4 size-6 text-primary-ink" />
                   <h3 className="text-xl font-semibold mb-3">{t("features.videoConsultation.title")}</h3>
                   <p className="text-muted-foreground leading-relaxed">{t("features.videoConsultation.description")}</p>
                 </div>
 
-                <div className="bg-card p-8 rounded-xl border hover:shadow-md transition-shadow">
-                  <Shield className="w-12 h-12 text-primary mb-4" />
+                <div className="rounded-lg border bg-card p-6">
+                  <Shield aria-hidden="true" className="mb-4 size-6 text-primary-ink" />
                   <h3 className="text-xl font-semibold mb-3">{t("features.licensedDoctors.title")}</h3>
                   <p className="text-muted-foreground leading-relaxed">{t("features.licensedDoctors.description")}</p>
                 </div>
 
-                <div className="bg-card p-8 rounded-xl border hover:shadow-md transition-shadow">
-                  <Clock className="w-12 h-12 text-primary mb-4" />
+                <div className="rounded-lg border bg-card p-6">
+                  <Clock aria-hidden="true" className="mb-4 size-6 text-primary-ink" />
                   <h3 className="text-xl font-semibold mb-3">{t("features.quickAccess.title")}</h3>
                   <p className="text-muted-foreground leading-relaxed">{t("features.quickAccess.description")}</p>
                 </div>
@@ -140,12 +141,12 @@ const Index = () => {
         <section className="py-16">
           <div className="container mx-auto px-4">
             <div className="max-w-3xl mx-auto">
-              <h2 className="text-3xl font-bold text-center mb-12">{t("howItWorks.title")}</h2>
+              <h2 className="mb-12 text-center text-2xl font-bold">{t("howItWorks.title")}</h2>
 
               <div className="space-y-8">
                 <div className="flex gap-6">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg">
+                    <div className="w-12 h-12 rounded-lg bg-card text-foreground flex items-center justify-center font-bold text-lg">
                       1
                     </div>
                   </div>
@@ -157,7 +158,7 @@ const Index = () => {
 
                 <div className="flex gap-6">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg">
+                    <div className="w-12 h-12 rounded-lg bg-card text-foreground flex items-center justify-center font-bold text-lg">
                       2
                     </div>
                   </div>
@@ -169,7 +170,7 @@ const Index = () => {
 
                 <div className="flex gap-6">
                   <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center font-bold text-lg">
+                    <div className="w-12 h-12 rounded-lg bg-card text-foreground flex items-center justify-center font-bold text-lg">
                       3
                     </div>
                   </div>
@@ -182,7 +183,7 @@ const Index = () => {
 
               <div className="mt-12 p-6 bg-accent/50 rounded-xl border border-primary/20">
                 <div className="flex items-start gap-3">
-                  <CheckCircle className="w-6 h-6 text-primary flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-6 h-6 text-primary-ink flex-shrink-0 mt-0.5" />
                   <div>
                     <h4 className="font-semibold mb-2">{t("howItWorks.security.title")}</h4>
                     <p className="text-sm text-muted-foreground">{t("howItWorks.security.description")}</p>
@@ -191,7 +192,7 @@ const Index = () => {
               </div>
 
               <div className="mt-8 text-center">
-                <Button onClick={() => navigate("/registration")} size="lg" className="px-12">
+                <Button onClick={() => navigate("/registration")} variant="outline" size="lg">
                   {t("howItWorks.getStarted")}
                 </Button>
               </div>
@@ -202,7 +203,7 @@ const Index = () => {
       </main>
 
       {/* Footer */}
-      <footer className="border-t bg-muted/30 py-8">
+      <footer className="border-t bg-card py-8">
         <div className="container mx-auto px-4">
           <div className="text-center text-sm text-muted-foreground">
             <p>{t("footer.copyright")}</p>
@@ -219,7 +220,7 @@ const Index = () => {
               <span aria-hidden>•</span>
               <button
                 onClick={() => navigate("/auth?as=doctor")}
-                className="hover:text-primary underline-offset-4 hover:underline transition-colors"
+                className="hover:text-primary-ink underline-offset-4 hover:underline transition-colors"
               >
                 {t("header.doctorPortal")}
               </button>

@@ -103,7 +103,7 @@ export default function PatientJournal({
         {/* Header */}
         <div className="border-b border-white/10 p-4 pe-12">
           <div className="flex items-center gap-2">
-            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/20 text-primary">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-primary/20 text-primary-ink">
               <FileText className="h-4 w-4" />
             </div>
             <div>
@@ -301,7 +301,7 @@ export default function PatientJournal({
       {!hideHeader && (
         <header>
           <h2 className="flex items-center gap-2 text-lg font-semibold">
-            <BookOpen className="h-5 w-5 text-primary" />
+            <BookOpen className="h-5 w-5 text-primary-ink" />
             Patient journal
           </h2>
           <p className="mt-1 text-sm font-medium break-words">{identity.name || patientName || "Patient"}</p>
@@ -333,7 +333,7 @@ export default function PatientJournal({
                   <div className="rounded-xl border bg-card p-4 sm:p-5 shadow-sm space-y-3.5">
                     <div className="flex flex-wrap items-center justify-between gap-2 border-b pb-3">
                       <div className="flex items-center gap-2.5">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/10 text-primary-ink">
                           <Stethoscope className="h-4 w-4" />
                         </div>
                         <div>
@@ -348,7 +348,7 @@ export default function PatientJournal({
                         {matchedVisit && (
                           <Badge
                             variant="outline"
-                            className="text-[11px] font-normal border-primary/20 text-primary bg-primary/5"
+                            className="text-[11px] font-normal border-primary/20 text-primary-ink bg-primary/5"
                           >
                             {matchedVisit.reason_category || "Consultation"}
                           </Badge>
@@ -411,7 +411,7 @@ export default function PatientJournal({
               {filterConsultationId && filterConsultationId !== "all" && entries.length > 0 && onClearFilter && (
                 <div className="pt-2">
                   <Button variant="outline" size="sm" onClick={onClearFilter} className="text-xs gap-1.5">
-                    <BookOpen className="h-3.5 w-3.5 text-primary" />
+                    <BookOpen className="h-3.5 w-3.5 text-primary-ink" />
                     Show all my {entries.length} records
                   </Button>
                 </div>

@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -6,7 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, Search, ShieldCheck, UserCog, BadgeCheck, UserPlus, LogOut, Pencil, Save, MessageSquare } from "lucide-react";
+import { Loader2, Search, UserCog, BadgeCheck, UserPlus, LogOut, Pencil, Save, MessageSquare } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { adminVisitFeedback, type VisitFeedback } from "@/lib/visit-feedback";
 import { Label } from "@/components/ui/label";
@@ -289,7 +290,7 @@ const AdminDashboard = () => {
   if (checking) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-background">
-        <Loader2 className="h-6 w-6 animate-spin text-primary" />
+        <Loader2 className="h-6 w-6 animate-spin text-primary-ink" />
       </div>
     );
   }
@@ -299,8 +300,7 @@ const AdminDashboard = () => {
       <header className="border-b border-border bg-card">
         <div className="container mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-4">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5 text-primary" />
-            <h1 className="text-lg font-semibold">DocNow Admin</h1>
+            <h1 className="text-sm"><DocNowLogo /> Admin</h1>
           </div>
           <div className="flex items-center gap-2">
             <Button variant="outline" size="sm" onClick={() => navigate("/")}>
@@ -317,7 +317,7 @@ const AdminDashboard = () => {
       <main className="container mx-auto space-y-8 px-4 py-8">
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-3">
-            <CardTitle className="flex items-center gap-2 text-base"><MessageSquare className="h-4 w-4 text-primary" />{t("feedback.adminTitle")}</CardTitle>
+            <CardTitle className="flex items-center gap-2 text-base"><MessageSquare className="h-4 w-4 text-primary-ink" />{t("feedback.adminTitle")}</CardTitle>
             <Button type="button" variant="outline" size="sm" disabled={feedbackLoading} onClick={() => void loadFeedback()}>{t("feedback.refresh")}</Button>
           </CardHeader>
           <CardContent className="space-y-3">
@@ -342,7 +342,7 @@ const AdminDashboard = () => {
         <Card>
           <CardHeader className="flex flex-row items-center justify-between gap-4">
             <CardTitle className="flex items-center gap-2 text-base">
-              <UserCog className="h-4 w-4 text-primary" />
+              <UserCog className="h-4 w-4 text-primary-ink" />
               Users & roles
             </CardTitle>
             <div className="relative w-full max-w-xs">
@@ -358,7 +358,7 @@ const AdminDashboard = () => {
           <CardContent className="space-y-3">
             {loading ? (
               <div className="flex justify-center py-8">
-                <Loader2 className="h-5 w-5 animate-spin text-primary" />
+                <Loader2 className="h-5 w-5 animate-spin text-primary-ink" />
               </div>
             ) : filtered.length === 0 ? (
               <p className="py-6 text-center text-sm text-muted-foreground">No users found.</p>
@@ -426,7 +426,7 @@ const AdminDashboard = () => {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <UserPlus className="h-4 w-4 text-primary" />
+              <UserPlus className="h-4 w-4 text-primary-ink" />
               Add a doctor
             </CardTitle>
           </CardHeader>
@@ -496,7 +496,7 @@ const AdminDashboard = () => {
         <Card>
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-base">
-              <BadgeCheck className="h-4 w-4 text-primary" />
+              <BadgeCheck className="h-4 w-4 text-primary-ink" />
               Doctor verification
             </CardTitle>
           </CardHeader>

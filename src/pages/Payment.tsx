@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { Button } from "@/components/ui/button";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -38,10 +39,10 @@ export default function Payment() {
  };
  if (!intake || !reason) return <Navigate to="/registration" replace />;
  return <div className="min-h-screen bg-background">
-  <header className="border-b bg-card"><div className="container mx-auto flex items-center justify-between px-4 py-4"><h1 className="text-2xl font-bold text-primary">{t('header.brand')}</h1><LanguageSwitcher /></div></header>
+  <header className="border-b bg-card"><div className="container mx-auto flex items-center justify-between px-4 py-4"><DocNowLogo /><LanguageSwitcher /></div></header>
   <main className="mx-auto max-w-lg space-y-6 px-4 py-12">
-   <h2 className="text-3xl font-bold">{t('payment.title')}</h2>
-   <div className="flex items-center justify-between gap-4 border-y py-6"><div className="flex items-center gap-3"><CreditCard aria-hidden="true" className="h-6 w-6 text-primary" /><span>{t('payment.consultationLabel')}</span></div><strong className="whitespace-nowrap text-xl">{CONSULTATION_PRICE_AED} AED</strong></div>
+   <h1 className="text-4xl">{t('payment.title')}</h1>
+   <div className="flex items-center justify-between gap-4 border-y py-6"><div className="flex items-center gap-3"><CreditCard aria-hidden="true" className="h-6 w-6 text-primary-ink" /><span>{t('payment.consultationLabel')}</span></div><strong className="whitespace-nowrap text-xl">{CONSULTATION_PRICE_AED} AED</strong></div>
    <p role="status">{t('payment.unavailable')}</p>
    <p className="text-sm text-muted-foreground">{t('payment.insuranceUnavailable')}</p>
    <Button disabled={submitting} onClick={() => void continueBooking()} className="h-12 w-full">{t(submitting ? 'payment.booking' : 'payment.continueUnpaid')}</Button>

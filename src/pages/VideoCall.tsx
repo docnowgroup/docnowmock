@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { dailyStartOptions } from "@/lib/daily-presentation";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate, useParams } from "react-router-dom";
@@ -495,9 +496,9 @@ const VideoCall = () => {
 
   return (
     <div className="relative flex h-[100dvh] w-screen flex-col overflow-hidden bg-room text-white">
-      <header className="flex shrink-0 items-center justify-between gap-2 px-3 py-3 sm:px-5">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-          <span className="text-xl font-bold tracking-tight text-white/95 sm:text-2xl">DocNow</span>
+      <header className="flex shrink-0 flex-wrap items-center justify-between gap-2 px-3 py-3 sm:px-5">
+        <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
+          <DocNowLogo />
           <span className="flex items-center gap-2 rounded-lg border border-white/10 bg-black/70 px-3 py-1.5 text-xs text-white font-medium shadow-sm">
             <Lock className="h-3.5 w-3.5" />
             <span className="hidden sm:inline">/consultation</span>
