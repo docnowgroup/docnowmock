@@ -1,7 +1,7 @@
 import DocNowLogo from "@/components/DocNowLogo";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
-import { Video, Shield, Clock, CheckCircle, LogOut, User } from "lucide-react";
+import { Video, Shield, Clock, LogOut, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { PatientInformationLinks } from "./PatientInformation";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -11,6 +11,14 @@ import doctorVideoCall from "@/assets/doctor-video-call.jpg";
 import { useAccount } from "@/components/AccountProvider";
 import { accountDestination } from "@/lib/account-access";
 import { supabase } from "@/integrations/supabase/client";
+
+const features = [
+  { key: "videoConsultation", Icon: Video },
+  { key: "licensedDoctors", Icon: Shield },
+  { key: "quickAccess", Icon: Clock },
+] as const;
+
+const bookingSteps = ["step1", "step2", "step3"] as const;
 
 const Index = () => {
   const navigate = useNavigate();
@@ -31,8 +39,8 @@ const Index = () => {
   return (
     <div className="min-h-screen bg-background">
       {/* Header */}
-      <header className="border-b bg-card sticky top-0 z-50">
-        <div className="container mx-auto px-4 py-4">
+      <header className="sticky top-0 z-50 border-b border-border/40 bg-card">
+        <div className="mx-auto max-w-[1200px] px-4 py-2 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <DocNowLogo />
             <div className="flex flex-wrap items-center gap-2">
@@ -69,162 +77,91 @@ const Index = () => {
       </header>
 
       <main>
-        {/* Hero Section */}
-        <section className="relative overflow-hidden bg-card py-16 md:py-24">
-          <div className="container mx-auto px-4 relative">
-            <div className="mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
-              {/* Copy */}
-              <div className="text-center lg:text-start order-2 lg:order-1">
-                <BookingAvailability />
-                <h1 className="mb-6 max-w-[16ch] font-bold leading-[1.1] tracking-tight max-lg:mx-auto lg:text-6xl lg:leading-[1.05]">
-                  {t("hero.title")}
-                </h1>
-                <div className="flex flex-col sm:flex-row gap-3 justify-center lg:justify-start">
-                  <Button
-                    onClick={() => navigate("/registration")}
-                    size="lg"
-                    className="px-8 shadow-sm"
-                  >
-                    <Video aria-hidden="true" className="w-5 h-5" />
-                    {t("hero.bookButton")}
-                  </Button>
-                </div>
-                <p className="mt-3 text-sm text-muted-foreground">
-                  {t("hero.bookingFee", { amount: CONSULTATION_PRICE_AED })}
-                </p>
-              </div>
-
-              {/* Image */}
-              <div className="relative order-1 lg:order-2">
-                <div className="relative rounded-2xl overflow-hidden border border-border shadow-xl bg-card">
-                  <img
-                    src={doctorVideoCall}
-                    alt=""
-                    width={1280}
-                    height={896}
-                    className="w-full h-auto object-cover"
-                  />
-                </div>
-              </div>
+        <section className="bg-gradient-to-b from-card to-accent/25">
+          <div className="mx-auto grid max-w-[1200px] items-center gap-8 px-4 py-8 sm:px-6 sm:py-12 md:grid-cols-2 md:gap-10 lg:grid-cols-[1fr_480px] lg:gap-16 lg:py-16">
+            <div className="text-start">
+              <h1 className="max-w-[17ch] text-4xl font-bold leading-[1.08] tracking-tight lg:text-[3.5rem]">
+                {t("hero.title")}
+              </h1>
+              <Button onClick={() => navigate("/registration")} size="lg" className="mt-6 w-full sm:w-auto">
+                <Video aria-hidden="true" />
+                {t("hero.bookButton")}
+              </Button>
+              <p className="mt-3 text-sm text-muted-foreground">
+                {t("hero.bookingFee", { amount: CONSULTATION_PRICE_AED })}
+              </p>
+              <BookingAvailability className="mt-3 text-sm text-muted-foreground" />
             </div>
+
+            <img
+              src={doctorVideoCall}
+              alt=""
+              width={1024}
+              height={1024}
+              className="mx-auto aspect-square w-full max-w-[480px] rounded-lg"
+            />
           </div>
         </section>
 
-        {/* Features */}
-        <section className="bg-background py-16">
-          <div className="container mx-auto px-4">
-            <div className="mx-auto max-w-[932px]">
-              <div className="grid gap-4 md:grid-cols-3">
-                <div className="rounded-lg border bg-card p-6">
-                  <Video aria-hidden="true" className="mb-4 size-6 text-primary-ink" />
-                  <h3 className="text-xl font-semibold mb-3">{t("features.videoConsultation.title")}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{t("features.videoConsultation.description")}</p>
-                </div>
-
-                <div className="rounded-lg border bg-card p-6">
-                  <Shield aria-hidden="true" className="mb-4 size-6 text-primary-ink" />
-                  <h3 className="text-xl font-semibold mb-3">{t("features.licensedDoctors.title")}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{t("features.licensedDoctors.description")}</p>
-                </div>
-
-                <div className="rounded-lg border bg-card p-6">
-                  <Clock aria-hidden="true" className="mb-4 size-6 text-primary-ink" />
-                  <h3 className="text-xl font-semibold mb-3">{t("features.quickAccess.title")}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{t("features.quickAccess.description")}</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* How it works */}
-        <section className="py-16">
-          <div className="container mx-auto px-4">
-            <div className="max-w-3xl mx-auto">
-              <h2 className="mb-12 text-center text-2xl font-bold">{t("howItWorks.title")}</h2>
-
-              <div className="space-y-8">
-                <div className="flex gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-lg bg-card text-foreground flex items-center justify-center font-bold text-lg">
-                      1
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-semibold mb-2">{t("howItWorks.step1.title")}</h4>
-                    <p className="text-muted-foreground">{t("howItWorks.step1.description")}</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-lg bg-card text-foreground flex items-center justify-center font-bold text-lg">
-                      2
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-semibold mb-2">{t("howItWorks.step2.title")}</h4>
-                    <p className="text-muted-foreground">{t("howItWorks.step2.description")}</p>
-                  </div>
-                </div>
-
-                <div className="flex gap-6">
-                  <div className="flex-shrink-0">
-                    <div className="w-12 h-12 rounded-lg bg-card text-foreground flex items-center justify-center font-bold text-lg">
-                      3
-                    </div>
-                  </div>
-                  <div>
-                    <h4 className="text-xl font-semibold mb-2">{t("howItWorks.step3.title")}</h4>
-                    <p className="text-muted-foreground">{t("howItWorks.step3.description")}</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-12 p-6 bg-accent/50 rounded-xl border border-primary/20">
+        <section className="border-y border-primary/30 bg-accent/55">
+          <ul className="mx-auto grid max-w-[1200px] gap-y-6 px-4 py-8 sm:px-6 md:grid-cols-3 md:gap-x-6 md:py-10">
+            {features.map(({ key, Icon }, index) => (
+              <li key={key} className={index === 0 ? "" : "border-t border-border/40 pt-6 md:border-s md:border-t-0 md:ps-6 md:pt-0"}>
                 <div className="flex items-start gap-3">
-                  <CheckCircle className="w-6 h-6 text-primary-ink flex-shrink-0 mt-0.5" />
+                  <Icon aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-foreground" />
                   <div>
-                    <h4 className="font-semibold mb-2">{t("howItWorks.security.title")}</h4>
-                    <p className="text-sm text-muted-foreground">{t("howItWorks.security.description")}</p>
+                    <h2 className="text-lg font-bold">{t(`features.${key}.title`)}</h2>
+                    <p className="mt-1 max-w-[34ch] text-sm leading-relaxed text-muted-foreground">
+                      {t(`features.${key}.description`)}
+                    </p>
                   </div>
                 </div>
-              </div>
+              </li>
+            ))}
+          </ul>
+        </section>
 
-              <div className="mt-8 text-center">
-                <Button onClick={() => navigate("/registration")} variant="outline" size="lg">
-                  {t("howItWorks.getStarted")}
-                </Button>
-              </div>
+        <section className="bg-card">
+          <div className="mx-auto grid max-w-[1200px] gap-8 px-4 py-10 sm:px-6 md:grid-cols-2 md:gap-12 md:py-16 lg:grid-cols-[1fr_480px] lg:gap-16">
+            <div>
+              <h2 className="mb-6 text-2xl font-bold">{t("howItWorks.title")}</h2>
+              <ol className="list-decimal space-y-4 ps-5 marker:font-semibold marker:text-foreground">
+                {bookingSteps.map(step => (
+                  <li key={step} className="ps-2">
+                    <h3 className="text-base font-bold">{t(`howItWorks.${step}.title`)}</h3>
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      {t(`howItWorks.${step}.description`)}
+                    </p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="self-center border-t border-border/40 pt-6 md:border-s md:border-t-0 md:ps-8 md:pt-0">
+              <h2 className="text-2xl font-bold">{t("howItWorks.security.title")}</h2>
+              <p className="mt-2 max-w-[42ch] leading-relaxed text-muted-foreground">
+                {t("howItWorks.security.description")}
+              </p>
+              <Button onClick={() => navigate("/registration")} variant="outline" className="mt-5">
+                {t("howItWorks.getStarted")}
+              </Button>
             </div>
           </div>
         </section>
-
       </main>
 
-      {/* Footer */}
-      <footer className="border-t bg-card py-8">
-        <div className="container mx-auto px-4">
-          <div className="text-center text-sm text-muted-foreground">
-            <p>{t("footer.copyright")}</p>
-            <PatientInformationLinks />
-            <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2">
-              {t("footer.tagline")
-                .split("•")
-                .map((part: string, i: number, arr: string[]) => (
-                  <span key={i} className="flex items-center gap-x-2">
-                    <span>{part.trim()}</span>
-                    {i < arr.length - 1 && <span aria-hidden>•</span>}
-                  </span>
-                ))}
-              <span aria-hidden>•</span>
-              <button
-                onClick={() => navigate("/auth?as=doctor")}
-                className="hover:text-primary-ink underline-offset-4 hover:underline transition-colors"
-              >
-                {t("header.doctorPortal")}
-              </button>
-            </p>
+      <footer className="bg-primary-foreground text-background">
+        <div className="mx-auto flex max-w-[1200px] flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-5 text-sm sm:px-6">
+          <p>{t("footer.copyright")}</p>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            <PatientInformationLinks linkClassName="text-inherit underline underline-offset-4 hover:decoration-2" />
+            <button
+              type="button"
+              onClick={() => navigate("/auth?as=doctor")}
+              className="text-inherit underline underline-offset-4 hover:decoration-2"
+            >
+              {t("header.doctorPortal")}
+            </button>
           </div>
         </div>
       </footer>

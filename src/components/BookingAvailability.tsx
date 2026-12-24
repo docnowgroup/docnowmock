@@ -2,7 +2,9 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { consultationsAcceptingRequests } from "@/lib/booking-continuity";
 
-export default function BookingAvailability() {
+export default function BookingAvailability({
+  className = "mb-4 inline-flex rounded-lg border bg-card px-3 py-2 text-sm font-medium text-foreground",
+}: { className?: string }) {
   const { t } = useTranslation();
   const { data, isError } = useQuery({
     queryKey: ["booking-availability"],
@@ -12,7 +14,7 @@ export default function BookingAvailability() {
   });
   const status = isError ? "unknown" : data === undefined ? "checking" : data ? "open" : "closed";
   return (
-    <p role="status" className="mb-4 inline-flex rounded-lg border bg-card px-3 py-2 text-sm font-medium text-foreground">
+    <p role="status" className={className}>
       {t(`availability.${status}`)}
     </p>
   );

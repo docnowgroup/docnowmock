@@ -2,11 +2,14 @@ import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 
-export function PatientInformationLinks({ newTab = false }: { newTab?: boolean }) {
+export function PatientInformationLinks({
+  newTab = false,
+  linkClassName = "text-primary-ink underline underline-offset-4",
+}: { newTab?: boolean; linkClassName?: string }) {
   const { t } = useTranslation();
   return <nav aria-label={t("legal.links")} className="flex flex-wrap justify-center gap-x-5 gap-y-2 py-2">
     {(["privacy", "terms"] as const).map(kind =>
-      <Link key={kind} className="text-primary-ink underline underline-offset-4" to={`/${kind}`}
+      <Link key={kind} className={linkClassName} to={`/${kind}`}
         target={newTab ? "_blank" : undefined} rel={newTab ? "noopener noreferrer" : undefined}>{t(`legal.${kind}`)}</Link>)}
   </nav>;
 }
