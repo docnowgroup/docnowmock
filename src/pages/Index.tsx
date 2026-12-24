@@ -142,7 +142,7 @@ const Index = () => {
               <p className="mt-2 max-w-[42ch] leading-relaxed text-muted-foreground">
                 {t("howItWorks.security.description")}
               </p>
-              <Button onClick={() => navigate("/registration")} variant="outline" className="mt-5">
+              <Button onClick={() => navigate("/registration")} className="mt-5">
                 {t("howItWorks.getStarted")}
               </Button>
             </div>
