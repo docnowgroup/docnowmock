@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import { useEffect, useState } from "react";
@@ -100,7 +101,7 @@ const ResetPassword = () => {
               onClick={() => navigate(fromVisits ? "/my-visits" : "/auth")}>
               <ArrowLeft className="h-5 w-5" />
             </Button>
-            <h1 className="text-2xl font-bold text-primary">DocNow</h1>
+            <DocNowLogo />
             <LanguageSwitcher />
           </div>
         </div>
@@ -110,7 +111,7 @@ const ResetPassword = () => {
         <div className="max-w-md mx-auto">
           <div className="mb-8 text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-              <KeyRound className="w-8 h-8 text-primary" />
+              <KeyRound className="w-8 h-8 text-primary-ink" />
             </div>
             <h2 className="text-3xl font-bold mb-2">
               {isRecovery || settingPassword ? t("recovery.setTitle") : t("recovery.title")}

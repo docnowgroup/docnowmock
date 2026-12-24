@@ -1,10 +1,11 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { useTranslation } from "react-i18next";
 import { useEffect, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
-import { Camera, ChevronDown, HeartPulse, Stethoscope, UserRound, Video } from "lucide-react";
+import { Camera, ChevronDown, Stethoscope, UserRound, Video } from "lucide-react";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import PrejoinCameraCheck from "@/components/video/PrejoinCameraCheck";
 import BookingNotifications from "@/components/BookingNotifications";
@@ -127,10 +128,7 @@ const WaitingRoom = () => {
     <div className="min-h-screen bg-lounge">
       <header className="sticky top-0 z-30 border-b bg-card/95 backdrop-blur">
         <div className="mx-auto flex min-h-14 max-w-2xl flex-wrap items-center justify-between gap-1 px-4 py-2 sm:px-6">
-          <div className="flex items-center gap-2 text-primary">
-            <HeartPulse aria-hidden="true" className="h-6 w-6" />
-            <span className="text-xl font-bold">DocNow</span>
-          </div>
+          <DocNowLogo />
           <div className="flex items-center gap-1">
             <BookingNotifications role="patient" />
             <LanguageSwitcher />
@@ -178,7 +176,7 @@ const WaitingRoom = () => {
           <section className="flex items-center gap-3 rounded-xl border bg-card p-4">
             <Avatar className="h-12 w-12">
               <AvatarImage src={doctor.avatar_url} alt="" />
-              <AvatarFallback className="bg-accent text-primary"><Stethoscope aria-hidden="true" className="h-6 w-6" /></AvatarFallback>
+              <AvatarFallback className="bg-accent text-primary-ink"><Stethoscope aria-hidden="true" className="h-6 w-6" /></AvatarFallback>
             </Avatar>
             <div className="min-w-0">
               <h2 className="text-sm text-muted-foreground">{t("lounge.doctor")}</h2>
@@ -190,7 +188,7 @@ const WaitingRoom = () => {
 
         <section className="rounded-xl border bg-card p-4">
           <h2 className="mb-2 flex items-center gap-2 font-semibold">
-            <UserRound aria-hidden="true" className="h-4 w-4 text-primary" />
+            <UserRound aria-hidden="true" className="h-4 w-4 text-primary-ink" />
             {t("lounge.reason")}
           </h2>
           <p className="break-words text-sm text-muted-foreground">{consultation.reason_description || t("lounge.general")}</p>

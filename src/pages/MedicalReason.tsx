@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
@@ -90,7 +91,7 @@ const MedicalReason = () => {
     <div className="min-h-screen bg-background">
       <header className="border-b bg-card sticky top-0 z-50">
         <div className="container mx-auto px-4 py-4 flex items-center justify-between">
-          <h1 className="text-2xl font-bold text-primary">{t("header.brand")}</h1>
+          <DocNowLogo />
           <LanguageSwitcher />
         </div>
       </header>
@@ -112,9 +113,9 @@ const MedicalReason = () => {
             </div>
 
             <div className="flex gap-3 rounded-lg border border-primary/20 bg-primary/5 p-4 text-foreground">
-              <ShieldCheck className="h-5 w-5 shrink-0 text-primary mt-0.5" />
+              <ShieldCheck className="h-5 w-5 shrink-0 text-primary-ink mt-0.5" />
               <div className="space-y-1">
-                <p className="font-semibold text-primary">{t("medicalReason.confidentialityTitle")}</p>
+                <p className="font-semibold text-primary-ink">{t("medicalReason.confidentialityTitle")}</p>
                 <p className="text-sm text-muted-foreground">{t("medicalReason.confidentialityText")}</p>
               </div>
             </div>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>DocNow mark</title>
+  <g fill="#39d4c2">
+    <path d="M43 0h14a12 12 0 0 1 12 12v13.6L23.4 69H12A12 12 0 0 1 0 57V43a12 12 0 0 1 12-12h19V12A12 12 0 0 1 43 0Z"/>
+    <path d="M76.6 31H88a12 12 0 0 1 12 12v14a12 12 0 0 1-12 12H69v19a12 12 0 0 1-12 12H43a12 12 0 0 1-12-12V74.4L76.6 31Z"/>
+  </g>
+</svg>

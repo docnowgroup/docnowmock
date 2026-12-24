@@ -1,3 +1,4 @@
+import DocNowLogo from "@/components/DocNowLogo";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -125,7 +126,7 @@ const Registration = () => {
               >
                 <ArrowLeft className="h-5 w-5" />
               </Button>
-              <h1 className="text-2xl font-bold text-primary">{t('header.brand')}</h1>
+              <DocNowLogo />
             </div>
             <LanguageSwitcher />
           </div>
@@ -136,9 +137,9 @@ const Registration = () => {
         <div className="max-w-lg mx-auto">
           <div className="mb-8 text-center">
             <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary/10 mb-4">
-              <ShieldCheck className="w-8 h-8 text-primary" />
+              <ShieldCheck className="w-8 h-8 text-primary-ink" />
             </div>
-            <h2 className="text-3xl font-bold mb-2">{t('registration.title')}</h2>
+            <h1 className="mb-2 text-4xl">{t('registration.title')}</h1>
             <p className="text-muted-foreground">
               {t('registration.subtitle')}
             </p>
@@ -256,7 +257,7 @@ const Registration = () => {
 
               <div className="bg-muted/50 p-4 rounded-lg border">
                 <p className="text-sm text-muted-foreground">
-                  <ShieldCheck className="inline w-4 h-4 mr-1 text-primary" />
+                  <ShieldCheck className="inline w-4 h-4 mr-1 text-primary-ink" />
                   {t('registration.securityNote')}
                 </p>
               </div>

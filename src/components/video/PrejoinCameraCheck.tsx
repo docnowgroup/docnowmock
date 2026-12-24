@@ -116,7 +116,7 @@ export default function PrejoinCameraCheck({ name, onJoin, canJoin = false }: { 
       <video ref={video} autoPlay muted playsInline className={`absolute inset-0 h-full w-full object-cover -scale-x-100 ${hasCamera && cameraOn ? "" : "invisible"}`} />
       {(!hasCamera || !cameraOn) && (
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-3 text-center">
-          <div className="grid size-10 place-items-center rounded-full bg-card text-primary sm:size-14"><UserRound className="size-5 sm:size-7" /></div>
+          <div className="grid size-10 place-items-center rounded-full bg-card text-primary-ink sm:size-14"><UserRound className="size-5 sm:size-7" /></div>
           <p className="text-sm font-semibold">{t(hasCamera ? "deviceCheck.cameraOff" : "deviceCheck.preview")}</p>
           {!hasCamera && <Button size="sm" disabled={busy} onClick={() => void start()}>
             {busy ? <Loader2 aria-hidden="true" className="animate-spin" /> : <Camera aria-hidden="true" />}
