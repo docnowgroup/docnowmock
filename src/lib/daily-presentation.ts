@@ -7,7 +7,7 @@ export function dailyPresentation(readToken: (name: string) => string) {
     ...dailyStartOptions,
     theme: { colors: {
       accent: read("--daily-accent"),
-      accentText: read("--daily-accent-text"),
+      accentText: read("--daily-foreground"),
       background: read("--daily-background"),
       baseText: read("--daily-foreground"),
       border: read("--daily-border"),

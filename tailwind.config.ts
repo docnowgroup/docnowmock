@@ -13,10 +13,6 @@ export default {
       },
     },
     extend: {
-      fontFamily: {
-        sans: ["Inter Variable", "ui-sans-serif", "system-ui", "sans-serif"],
-        heading: ["Manrope Variable", "ui-sans-serif", "system-ui", "sans-serif"],
-      },
       colors: {
         lounge: "hsl(var(--lounge))",
         preview: "hsl(var(--preview-background))",
@@ -31,7 +27,6 @@ export default {
         primary: {
           DEFAULT: "hsl(var(--primary))",
           foreground: "hsl(var(--primary-foreground))",
-          ink: "hsl(var(--primary-ink))",
         },
         secondary: {
           DEFAULT: "hsl(var(--secondary))",
